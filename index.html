@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARBELLA STONE | Premium Marmer & Granit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6914;
+  --cream: #F5F0E8;
+  --off-white: #FAF7F2;
+  --dark: #0D0D0D;
+  --dark2: #1A1A1A;
+  --dark3: #252525;
+  --gray: #888880;
+  --light-gray: #D4D0C8;
+  --marble-white: #F8F5F0;
+  --granite-dark: #2C2C2C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:#0D0D0D;
+  color:#F5F0E8;
+  cursor:default;
+  overflow-x:hidden;
+}
+
+/* ---- LOADER ---- */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:#0D0D0D;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-canvas{position:absolute;inset:0;opacity:0.15}
+.loader-content{text-align:center;z-index:2}
+.loader-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:300;
+  letter-spacing:0.3em;
+  color:var(--cream);
+  margin-bottom:0.3em;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 0.8s 0.3s forwards;
+}
+.loader-sub{
+  font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.8s 0.6s forwards;
+}
+.loader-bar-wrap{width:200px;height:1px;background:rgba(255,255,255,0.1);margin:0 auto}
+.loader-bar{height:100%;background:var(--gold);width:0;transition:width 2.5s ease}
+.loader-pct{
+  font-size:0.6rem;letter-spacing:0.3em;color:var(--gold);
+  margin-top:0.8rem;opacity:0;animation:fadeUp 0.8s 0.8s forwards;
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0D0D0D}
+::-webkit-scrollbar-thumb{background:var(--gold-dark)}
+
+/* ---- NAV ---- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s ease;
+}
+nav.scrolled{background:rgba(13,13,13,0.95);backdrop-filter:blur(20px);padding:0.8rem 3rem;border-bottom:1px solid rgba(201,168,76,0.2)}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:300;letter-spacing:0.2em;
+  color:var(--cream);text-decoration:none;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--light-gray);text-decoration:none;transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);padding:0.6rem 1.5rem;
+  font-family:'Montserrat',sans-serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.3s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--dark)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:default;padding:5px}
+.hamburger span{display:block;width:24px;height:1px;background:var(--cream);transition:all 0.3s}
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:99;
+  background:rgba(13,13,13,0.98);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;
+  color:var(--cream);text-decoration:none;letter-spacing:0.1em;
+  transition:color 0.3s;
+}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ---- HERO ---- */
+#hero{
+  position:relative;height:100vh;min-height:600px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+#marble-canvas{position:absolute;inset:0;z-index:0}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(135deg,rgba(13,13,13,0.7) 0%,rgba(13,13,13,0.3) 50%,rgba(13,13,13,0.7) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  padding:0 1.5rem;max-width:900px;
+}
+.hero-badge{
+  display:inline-block;
+  border:1px solid var(--gold);padding:0.4rem 1.5rem;
+  font-size:0.55rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 1s 3.5s forwards;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:300;line-height:1.05;letter-spacing:0.05em;
+  color:var(--cream);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 1s 3.7s forwards;
+}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-sub{
+  font-size:clamp(0.7rem,1.5vw,0.85rem);
+  letter-spacing:0.15em;color:var(--light-gray);
+  margin-bottom:3rem;line-height:1.8;
+  opacity:0;animation:fadeUp 1s 3.9s forwards;
+}
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 1s 4.1s forwards;
+}
+.btn-primary{
+  background:var(--gold);color:var(--dark);
+  padding:1rem 2.5rem;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.4s;border:1px solid var(--gold);
+  font-family:'Montserrat',sans-serif;font-weight:600;
+}
+.btn-primary:hover{background:transparent;color:var(--gold)}
+.btn-secondary{
+  background:transparent;color:var(--cream);
+  padding:1rem 2.5rem;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.4s;border:1px solid rgba(245,240,232,0.3);
+  font-family:'Montserrat',sans-serif;
+}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  opacity:0;animation:fadeUp 1s 4.5s forwards;
+}
+.hero-scroll span{font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gray)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 1.5s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---- SECTION BASE ---- */
+section{padding:6rem 0;position:relative}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.section-label{
+  font-size:0.55rem;letter-spacing:0.5em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;display:block;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.5rem);font-weight:300;
+  line-height:1.15;color:var(--cream);
+}
+.section-title em{font-style:italic;color:var(--gold-light)}
+.divider{
+  width:60px;height:1px;background:var(--gold);
+  margin:1.5rem 0;
+}
+
+/* ---- STATS ---- */
+#stats{
+  background:var(--dark2);
+  border-top:1px solid rgba(201,168,76,0.2);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+  padding:3.5rem 0;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{
+  text-align:center;padding:1.5rem;
+  border-right:1px solid rgba(201,168,76,0.15);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;color:var(--gold);line-height:1;
+}
+.stat-label{
+  font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gray);margin-top:0.5rem;
+}
+
+/* ---- ABOUT ---- */
+#about{background:var(--dark)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative}
+.about-img-wrap{
+  position:relative;
+  background:var(--dark3);
+  overflow:hidden;height:500px;
+}
+.about-marble-bg{width:100%;height:100%;display:block}
+.about-badge{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  width:130px;height:130px;
+  background:var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+}
+.about-badge-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:300;color:var(--dark);line-height:1;
+}
+.about-badge-text{font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--dark);margin-top:0.2rem}
+.about-text p{
+  font-size:0.9rem;line-height:1.9;color:var(--light-gray);
+  margin-bottom:1.5rem;
+}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.about-feature{
+  padding:1.2rem;border:1px solid rgba(201,168,76,0.2);
+  transition:border-color 0.3s;
+}
+.about-feature:hover{border-color:var(--gold)}
+.about-feature-icon{font-size:1.2rem;margin-bottom:0.5rem}
+.about-feature h4{font-size:0.7rem;letter-spacing:0.1em;color:var(--cream);margin-bottom:0.3rem}
+.about-feature p{font-size:0.7rem;color:var(--gray);line-height:1.6;margin:0}
+
+/* ---- CATALOG ---- */
+#catalog{background:var(--dark2)}
+.catalog-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.catalog-filters{display:flex;gap:0.5rem;flex-wrap:wrap}
+.filter-btn{
+  background:transparent;border:1px solid rgba(201,168,76,0.3);
+  color:var(--gray);padding:0.5rem 1.2rem;
+  font-family:'Montserrat',sans-serif;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;
+  transition:all 0.3s;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.catalog-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.product-card{
+  background:var(--dark3);overflow:hidden;
+  transition:transform 0.4s ease;position:relative;
+}
+.product-card:hover{transform:translateY(-6px)}
+.product-img{
+  height:260px;overflow:hidden;position:relative;
+}
+.product-canvas{display:block;width:100%;height:100%}
+.product-badge{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--gold);color:var(--dark);
+  font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;
+  padding:0.3rem 0.8rem;
+}
+.product-info{padding:1.5rem}
+.product-type{font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}
+.product-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;
+  color:var(--cream);margin-bottom:0.5rem;
+}
+.product-origin{font-size:0.7rem;color:var(--gray);margin-bottom:1rem}
+.product-price{
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;
+  color:var(--gold);
+}
+.product-price span{font-size:0.7rem;color:var(--gray);font-family:'Montserrat',sans-serif}
+.product-btn{
+  display:block;text-align:center;margin-top:1rem;
+  background:transparent;border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);padding:0.7rem;
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.3s;
+  font-family:'Montserrat',sans-serif;
+}
+.product-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+
+/* ---- MODAL ---- */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--dark2);
+  max-width:780px;width:100%;
+  border:1px solid rgba(201,168,76,0.3);
+  max-height:90vh;overflow-y:auto;
+  position:relative;
+}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:none;color:var(--gold);
+  font-size:1.5rem;z-index:2;
+}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.modal-img{
+  height:350px;overflow:hidden;
+}
+.modal-canvas{display:block;width:100%;height:100%}
+.modal-info{padding:2.5rem}
+.modal-type{font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+.modal-name{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;
+  color:var(--cream);margin-bottom:0.5rem;line-height:1.2;
+}
+.modal-price{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);margin-bottom:1.5rem;
+}
+.modal-specs{margin-bottom:1.5rem}
+.modal-spec-row{
+  display:flex;justify-content:space-between;
+  padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.06);
+  font-size:0.72rem;
+}
+.modal-spec-row span:first-child{color:var(--gray)}
+.modal-spec-row span:last-child{color:var(--cream)}
+.modal-desc{font-size:0.75rem;line-height:1.8;color:var(--gray);margin-bottom:1.5rem}
+.modal-wa{
+  display:block;text-align:center;
+  background:var(--gold);color:var(--dark);
+  padding:1rem;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;font-weight:600;transition:all 0.3s;
+}
+.modal-wa:hover{background:var(--gold-light)}
+
+/* ---- GALLERY ---- */
+#gallery{background:var(--dark)}
+.gallery-intro{max-width:600px;margin-bottom:3rem}
+.gallery-masonry{
+  columns:3;gap:1rem;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:1rem;
+  overflow:hidden;position:relative;
+}
+.gallery-canvas{display:block;width:100%;height:auto}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:rgba(13,13,13,0.7);
+  opacity:0;transition:opacity 0.4s;
+  display:flex;align-items:center;justify-content:center;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay-text{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:var(--cream);
+}
+.gallery-overlay-text span{display:block;font-size:0.55rem;letter-spacing:0.3em;color:var(--gold);margin-top:0.3rem;font-family:'Montserrat',sans-serif}
+
+/* ---- WHY US ---- */
+#why{background:var(--dark2)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.why-card{
+  padding:2.5rem 2rem;border:1px solid rgba(201,168,76,0.15);
+  transition:all 0.4s;position:relative;overflow:hidden;
+}
+.why-card::before{
+  content:'';position:absolute;bottom:0;left:0;
+  width:100%;height:2px;background:var(--gold);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.why-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-4px)}
+.why-card:hover::before{transform:scaleX(1)}
+.why-icon{
+  width:50px;height:50px;margin-bottom:1.5rem;
+  border:1px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+}
+.why-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:300;color:rgba(201,168,76,0.1);
+  position:absolute;top:1rem;right:1.5rem;line-height:1;
+}
+.why-card h3{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;
+  color:var(--cream);margin-bottom:1rem;
+}
+.why-card p{font-size:0.75rem;line-height:1.8;color:var(--gray)}
+
+/* ---- PROCESS ---- */
+#process{background:var(--dark);overflow:hidden}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:3rem;position:relative;
+}
+.process-steps::after{
+  content:'';position:absolute;top:28px;left:12.5%;right:12.5%;
+  height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);
+  z-index:0;
+}
+.process-step{
+  text-align:center;padding:0 1.5rem;position:relative;z-index:1;
+}
+.process-num{
+  width:56px;height:56px;
+  border:1px solid var(--gold);background:var(--dark);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);
+  margin:0 auto 1.5rem;
+}
+.process-step h4{
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;
+  color:var(--cream);margin-bottom:0.7rem;
+}
+.process-step p{font-size:0.7rem;line-height:1.7;color:var(--gray)}
+
+/* ---- TESTIMONIALS ---- */
+#testimonials{background:var(--dark2)}
+.testi-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.testi-nav{display:flex;gap:0.5rem}
+.testi-btn{
+  width:40px;height:40px;
+  background:transparent;border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:1rem;
+  transition:all 0.3s;display:flex;align-items:center;justify-content:center;
+}
+.testi-btn:hover{background:var(--gold);color:var(--dark)}
+.testi-track-wrap{overflow:hidden}
+.testi-track{
+  display:flex;gap:1.5rem;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.testi-card{
+  min-width:calc(33.333% - 1rem);
+  background:var(--dark3);padding:2rem;
+  border:1px solid rgba(201,168,76,0.1);flex-shrink:0;
+}
+.testi-stars{color:var(--gold);font-size:0.8rem;margin-bottom:1rem;letter-spacing:0.1em}
+.testi-text{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+  font-style:italic;line-height:1.7;color:var(--cream);margin-bottom:1.5rem;
+}
+.testi-author{display:flex;flex-direction:column}
+.testi-name{font-size:0.75rem;font-weight:500;color:var(--cream);letter-spacing:0.05em}
+.testi-loc{font-size:0.65rem;color:var(--gold);letter-spacing:0.1em;margin-top:0.2rem}
+.testi-dots{display:flex;gap:0.5rem;justify-content:center;margin-top:2rem}
+.testi-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(201,168,76,0.3);transition:all 0.3s;
+  border:none;
+}
+.testi-dot.active{background:var(--gold);width:20px;border-radius:3px}
+
+/* ---- CTA BANNER ---- */
+#cta-banner{
+  padding:5rem 0;
+  background:var(--dark3);
+  border-top:1px solid rgba(201,168,76,0.2);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+  text-align:center;position:relative;overflow:hidden;
+}
+#cta-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(201,168,76,0.05) 0%,transparent 70%);
+}
+#cta-banner .section-title{font-size:clamp(1.8rem,4vw,3rem)}
+#cta-banner p{
+  font-size:0.85rem;color:var(--gray);max-width:500px;margin:1rem auto 2rem;line-height:1.8;
+}
+
+/* ---- FAQ ---- */
+#faq{background:var(--dark)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
+.faq-item{
+  border:1px solid rgba(201,168,76,0.15);
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;background:none;border:none;
+  padding:1.3rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  text-align:left;color:var(--cream);
+  font-size:0.78rem;font-family:'Montserrat',sans-serif;letter-spacing:0.03em;
+  transition:color 0.3s;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{
+  width:20px;height:20px;border:1px solid rgba(201,168,76,0.4);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;color:var(--gold);flex-shrink:0;transition:transform 0.3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height 0.4s ease;
+  padding:0 1.5rem;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.3rem}
+.faq-a p{font-size:0.75rem;line-height:1.8;color:var(--gray)}
+
+/* ---- CONTACT ---- */
+#contact{background:var(--dark2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-info h3{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;
+  color:var(--cream);margin-bottom:1rem;
+}
+.contact-info p{font-size:0.8rem;color:var(--gray);line-height:1.8;margin-bottom:2rem}
+.contact-items{display:flex;flex-direction:column;gap:1.2rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{
+  width:42px;height:42px;flex-shrink:0;
+  border:1px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.contact-item-text span{display:block;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.2rem}
+.contact-item-text p{font-size:0.8rem;color:var(--light-gray)}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  background:var(--gold);color:var(--dark);
+  padding:1.1rem 2.5rem;margin-top:2rem;
+  font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
+  text-decoration:none;transition:all 0.3s;
+  font-family:'Montserrat',sans-serif;
+}
+.wa-btn:hover{background:var(--gold-light)}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;background:var(--dark3);border:1px solid rgba(201,168,76,0.2);
+  color:var(--cream);padding:1rem 1.2rem;
+  font-family:'Montserrat',sans-serif;font-size:0.8rem;
+  outline:none;transition:border-color 0.3s;
+  appearance:none;-webkit-appearance:none;
+}
+.form-group select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23C9A84C' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 1.2rem center;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold)}
+.form-group textarea{height:120px;resize:none}
+::placeholder{color:var(--gray)}
+.form-submit{
+  background:var(--gold);color:var(--dark);border:none;
+  padding:1rem;font-family:'Montserrat',sans-serif;
+  font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;font-weight:600;
+  transition:all 0.3s;width:100%;
+}
+.form-submit:hover{background:var(--gold-light)}
+
+/* ---- FOOTER ---- */
+footer{
+  background:var(--dark);
+  border-top:1px solid rgba(201,168,76,0.2);
+  padding:4rem 0 2rem;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand h2{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;
+  color:var(--cream);letter-spacing:0.15em;margin-bottom:1rem;
+}
+.footer-brand h2 span{color:var(--gold)}
+.footer-brand p{font-size:0.75rem;color:var(--gray);line-height:1.8;max-width:300px}
+.footer-col h4{
+  font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.footer-col ul a{
+  font-size:0.75rem;color:var(--gray);text-decoration:none;
+  transition:color 0.3s;
+}
+.footer-col ul a:hover{color:var(--cream)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding-top:1.5rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p,.footer-bottom a{font-size:0.65rem;color:var(--gray);text-decoration:none}
+
+/* ---- FLOATING WA ---- */
+.float-wa{
+  position:fixed;bottom:2rem;right:2rem;z-index:90;
+  background:var(--gold);color:var(--dark);
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;text-decoration:none;
+  box-shadow:0 4px 20px rgba(201,168,76,0.4);
+  transition:all 0.3s;animation:pulse 2s infinite;
+}
+.float-wa:hover{transform:scale(1.1)}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(201,168,76,0.4)}50%{box-shadow:0 4px 30px rgba(201,168,76,0.7)}}
+
+/* ---- REVEAL ANIMATION ---- */
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger-1{transition-delay:0.1s}
+.stagger-2{transition-delay:0.2s}
+.stagger-3{transition-delay:0.3s}
+.stagger-4{transition-delay:0.4s}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:1024px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-item:nth-child(2){border-right:none}
+  .catalog-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .about-img-wrap{height:350px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .process-steps::after{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  nav.scrolled{padding:0.7rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-btns{flex-direction:column;align-items:center}
+  .catalog-grid{grid-template-columns:1fr}
+  .gallery-masonry{columns:2}
+  .why-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .modal-body{grid-template-columns:1fr}
+  .modal-img{height:220px}
+  .footer-grid{grid-template-columns:1fr}
+  .testi-card{min-width:calc(100% - 0.75rem)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  section{padding:4rem 0}
+}
+@media(max-width:480px){
+  .gallery-masonry{columns:1}
+  .about-features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <canvas class="loader-canvas" id="loader-canvas"></canvas>
+  <div class="loader-content">
+    <div class="loader-logo">MARBELLA</div>
+    <div class="loader-sub">Premium Stone Collection</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+    <div class="loader-pct" id="loader-pct">0%</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">MAR<span>BELLA</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#catalog">Katalog</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+    <li><a href="#testimonials">Testimoni</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <a href="https://wa.me/6289502384651?text=Halo,%20saya%20tertarik%20dengan%20produk%20marmer%20dan%20granit%20Anda" class="nav-cta" target="_blank">Konsultasi Gratis</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">Tentang</a>
+  <a href="#catalog" onclick="closeMobile()">Katalog</a>
+  <a href="#gallery" onclick="closeMobile()">Galeri</a>
+  <a href="#testimonials" onclick="closeMobile()">Testimoni</a>
+  <a href="#contact" onclick="closeMobile()">Kontak</a>
+  <a href="https://wa.me/6289502384651" target="_blank">💬 WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="marble-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Premium Natural Stone Indonesia</div>
+    <h1 class="hero-title">
+      Keindahan <em>Abadi</em><br>dari Batu Alam
+    </h1>
+    <p class="hero-sub">Marmer & Granit Premium untuk Hunian dan Komersial Anda<br>Kualitas Terbaik · Harga Terjangkau · Konsultasi Gratis</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-primary">Lihat Katalog</a>
+      <a href="https://wa.me/6289502384651?text=Halo,%20saya%20ingin%20konsultasi%20marmer%20dan%20granit" target="_blank" class="btn-secondary">💬 Konsultasi WA</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal stagger-1">
+        <div class="stat-num" data-count="500">0</div>
+        <div class="stat-label">Proyek Selesai</div>
+      </div>
+      <div class="stat-item reveal stagger-2">
+        <div class="stat-num" data-count="15">0</div>
+        <div class="stat-label">Tahun Pengalaman</div>
+      </div>
+      <div class="stat-item reveal stagger-3">
+        <div class="stat-num" data-count="80">0</div>
+        <div class="stat-label">Jenis Material</div>
+      </div>
+      <div class="stat-item reveal stagger-4">
+        <div class="stat-num" data-count="98">0</div>
+        <div class="stat-label">% Kepuasan Client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-img-wrap">
+          <canvas class="about-marble-bg" id="about-canvas"></canvas>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">15+</div>
+          <div class="about-badge-text">Tahun<br>Berpengalaman</div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <span class="section-label">Tentang Kami</span>
+        <h2 class="section-title">Keahlian & <em>Dedikasi</em><br>dalam Setiap Batu</h2>
+        <div class="divider"></div>
+        <p>Marbella Stone adalah toko marmer dan granit terpercaya yang telah melayani kebutuhan hunian premium dan proyek komersial selama lebih dari 15 tahun. Kami menghadirkan koleksi batu alam terbaik dari berbagai penjuru dunia langsung ke tangan Anda.</p>
+        <p>Dengan tim ahli berpengalaman dan gudang seluas 2.000 m², kami memastikan setiap klien mendapatkan material berkualitas dengan harga kompetitif dan layanan purna jual terbaik.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">🏆</div>
+            <h4>Kualitas Terjamin</h4>
+            <p>Material asli bersertifikat dari tambang terpilih</p>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🚚</div>
+            <h4>Free Ongkos Kirim</h4>
+            <p>Pengiriman gratis area Jabodetabek</p>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🔧</div>
+            <h4>Jasa Pemasangan</h4>
+            <p>Tim pemasang profesional berpengalaman</p>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">💎</div>
+            <h4>Garansi 1 Tahun</h4>
+            <p>Garansi kualitas dan pemasangan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="container">
+    <div class="catalog-header">
+      <div>
+        <span class="section-label">Koleksi Kami</span>
+        <h2 class="section-title">Katalog <em>Harga</em></h2>
+      </div>
+      <div class="catalog-filters">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="marmer">Marmer</button>
+        <button class="filter-btn" data-filter="granit">Granit</button>
+        <button class="filter-btn" data-filter="onyx">Onyx</button>
+      </div>
+    </div>
+    <div class="catalog-grid" id="catalog-grid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body">
+      <div class="modal-img">
+        <canvas class="modal-canvas" id="modal-canvas"></canvas>
+      </div>
+      <div class="modal-info" id="modal-info"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-intro reveal">
+      <span class="section-label">Hasil Pekerjaan</span>
+      <h2 class="section-title">Galeri <em>Proyek</em></h2>
+      <div class="divider"></div>
+      <p style="font-size:0.85rem;color:var(--gray);line-height:1.8">Intip beberapa hasil pemasangan marmer dan granit kami di berbagai proyek hunian dan komersial.</p>
+    </div>
+    <div class="gallery-masonry" id="gallery-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 1rem;" class="reveal">
+      <span class="section-label">Kenapa Kami</span>
+      <h2 class="section-title">Alasan Memilih <em>Marbella</em></h2>
+      <div class="divider" style="margin:1.5rem auto"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal stagger-1">
+        <div class="why-num">01</div>
+        <div class="why-icon">⛏️</div>
+        <h3>Langsung dari Tambang</h3>
+        <p>Kami bermitra langsung dengan tambang marmer dan granit terpilih di Italia, Brasil, India, dan Indonesia sehingga harga lebih kompetitif dan keaslian terjamin.</p>
+      </div>
+      <div class="why-card reveal stagger-2">
+        <div class="why-num">02</div>
+        <div class="why-icon">🔍</div>
+        <h3>Quality Control Ketat</h3>
+        <p>Setiap material melewati proses seleksi bertahap oleh tim QC berpengalaman kami. Hanya material grade A yang sampai ke tangan Anda.</p>
+      </div>
+      <div class="why-card reveal stagger-3">
+        <div class="why-num">03</div>
+        <div class="why-icon">📐</div>
+        <h3>Custom Cutting</h3>
+        <p>Fasilitas pemotongan presisi dengan mesin CNC modern. Tersedia dalam berbagai ukuran dan bentuk sesuai desain interior Anda.</p>
+      </div>
+      <div class="why-card reveal stagger-1">
+        <div class="why-num">04</div>
+        <div class="why-icon">🎨</div>
+        <h3>Free Konsultasi Desain</h3>
+        <p>Tim desainer interior kami siap membantu memilih material yang paling sesuai dengan konsep dan budget renovasi Anda.</p>
+      </div>
+      <div class="why-card reveal stagger-2">
+        <div class="why-num">05</div>
+        <div class="why-icon">💳</div>
+        <h3>Harga Transparan</h3>
+        <p>Tidak ada biaya tersembunyi. Semua harga termasuk material, ongkos kirim area tertentu, dan garansi pemasangan sudah tertera jelas.</p>
+      </div>
+      <div class="why-card reveal stagger-3">
+        <div class="why-num">06</div>
+        <div class="why-icon">⚡</div>
+        <h3>Pengerjaan Cepat</h3>
+        <p>Estimasi waktu pengerjaan yang tepat dan tim yang berkomitmen menyelesaikan proyek on-time tanpa mengorbankan kualitas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 1rem;" class="reveal">
+      <span class="section-label">Cara Kerja</span>
+      <h2 class="section-title">Proses <em>Mudah</em> & Transparan</h2>
+      <div class="divider" style="margin:1.5rem auto"></div>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal stagger-1">
+        <div class="process-num">1</div>
+        <h4>Konsultasi</h4>
+        <p>Hubungi kami via WhatsApp atau kunjungi showroom. Ceritakan kebutuhan dan budget Anda.</p>
+      </div>
+      <div class="process-step reveal stagger-2">
+        <div class="process-num">2</div>
+        <h4>Survey & Ukur</h4>
+        <p>Tim kami datang ke lokasi untuk mengukur dan menilai kondisi ruangan secara gratis.</p>
+      </div>
+      <div class="process-step reveal stagger-3">
+        <div class="process-num">3</div>
+        <h4>Penawaran</h4>
+        <p>Anda terima RAB lengkap dan transparan dalam 24 jam setelah survey.</p>
+      </div>
+      <div class="process-step reveal stagger-4">
+        <div class="process-num">4</div>
+        <h4>Pemasangan</h4>
+        <p>Material dikirim dan dipasang oleh tim ahli kami dengan garansi kualitas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header">
+      <div>
+        <span class="section-label">Kepercayaan Client</span>
+        <h2 class="section-title">Apa Kata <em>Mereka</em></h2>
+      </div>
+      <div class="testi-nav">
+        <button class="testi-btn" id="testi-prev">&#8592;</button>
+        <button class="testi-btn" id="testi-next">&#8594;</button>
+      </div>
+    </div>
+    <div class="testi-track-wrap">
+      <div class="testi-track" id="testi-track"></div>
+    </div>
+    <div class="testi-dots" id="testi-dots"></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta-banner">
+  <div class="container reveal">
+    <span class="section-label" style="justify-content:center;display:block">Penawaran Spesial</span>
+    <h2 class="section-title" style="text-align:center">Dapatkan <em>Konsultasi Gratis</em><br>& Sample Material</h2>
+    <p>Hubungi kami sekarang dan dapatkan konsultasi desain gratis serta sample material untuk proyek Anda</p>
+    <a href="https://wa.me/6289502384651?text=Halo,%20saya%20mau%20minta%20konsultasi%20gratis%20dan%20sample%20material" target="_blank" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.6rem">
+      💬 Chat WhatsApp Sekarang
+    </a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div style="max-width:600px;margin-bottom:3rem;" class="reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Pertanyaan <em>Umum</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-grid" id="faq-grid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <span class="section-label">Hubungi Kami</span>
+        <h3>Siap Membantu<br><em style="font-family:'Cormorant Garamond',serif;color:var(--gold-light)">Proyek Anda</em></h3>
+        <div class="divider"></div>
+        <p>Tim kami siap membantu Anda menemukan material yang tepat. Konsultasikan kebutuhan Anda sekarang, gratis!</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-text">
+              <span>Showroom</span>
+              <p>Jl. Contoh No. 123, Jakarta Selatan 12345</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <span>WhatsApp / Telepon</span>
+              <p>0895-0238-4651</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-item-text">
+              <span>Jam Operasional</span>
+              <p>Senin – Sabtu: 08.00 – 17.00 WIB</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/6289502384651?text=Halo,%20saya%20ingin%20konsultasi" target="_blank" class="wa-btn">
+          💬 Chat di WhatsApp
+        </a>
+      </div>
+      <div class="contact-form reveal-right">
+        <div class="form-group">
+          <input type="text" placeholder="Nama Lengkap *" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="Nomor WhatsApp *" required>
+        </div>
+        <div class="form-group">
+          <select>
+            <option value="">Jenis Kebutuhan</option>
+            <option>Lantai Marmer</option>
+            <option>Lantai Granit</option>
+            <option>Dinding / Backdrop</option>
+            <option>Kitchen Counter</option>
+            <option>Tangga</option>
+            <option>Kolom / Pilar</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Ceritakan kebutuhan proyek Anda..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm(event)">Kirim via WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>MAR<span>BELLA</span></h2>
+        <p>Premium Marmer & Granit untuk hunian dan komersial. Kualitas terbaik langsung dari tambang pilihan dunia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#catalog">Katalog Harga</a></li>
+          <li><a href="#gallery">Galeri Proyek</a></li>
+          <li><a href="#testimonials">Testimoni</a></li>
+          <li><a href="#contact">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#">Marmer Premium</a></li>
+          <li><a href="#">Granit Import</a></li>
+          <li><a href="#">Batu Onyx</a></li>
+          <li><a href="#">Jasa Pemasangan</a></li>
+          <li><a href="#">Custom Cutting</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Marbella Stone. All rights reserved.</p>
+      <p>Design for excellence · Quality above all</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/6289502384651?text=Halo,%20saya%20tertarik%20dengan%20produk%20marmer%20dan%20granit" class="float-wa" target="_blank" title="Chat WhatsApp">💬</a>
+
+<script>
+/* ===================== DISABLE RIGHT CLICK ===================== */
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','u','i','j','c'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key==='F12')e.preventDefault()});
+
+/* ===================== DATA ===================== */
+const products=[
+  {id:1,type:'marmer',name:'Calacatta Gold',origin:'Italia',price:'Rp 850.000',unit:'/m²',badge:'Best Seller',
+   desc:'Marmer putih premium dengan urat emas kecoklatan. Sangat populer untuk lantai dan dinding mewah.',
+   specs:{Ketebalan:'2–3 cm',Ukuran:'60×60, 80×80, custom',Finishing:'Polished / Honed',Ketersediaan:'Ready Stock'},
+   palette:[[248,244,235],[220,200,160],[180,155,110],[240,232,220]]},
+  {id:2,type:'granit',name:'Black Galaxy',origin:'India',price:'Rp 450.000',unit:'/m²',badge:'Populer',
+   desc:'Granit hitam elegan dengan bintik-bintik emas berkilau alami. Sangat cocok untuk dapur dan ruang komersial.',
+   specs:{Ketebalan:'1.8–2 cm',Ukuran:'60×60, 60×120',Finishing:'Polished',Ketersediaan:'Ready Stock'},
+   palette:[[30,30,35],[50,45,40],[200,170,90],[15,15,20]]},
+  {id:3,type:'marmer',name:'Statuario Bianco',origin:'Italia',price:'Rp 1.200.000',unit:'/m²',badge:'Premium',
+   desc:'Marmer putih bersih dengan urat abu tipis khas dari Carrara, Italia. Material pilihan arsitek dunia.',
+   specs:{Ketebalan:'2–3 cm',Ukuran:'Custom',Finishing:'Polished',Ketersediaan:'Indent'},
+   palette:[[252,250,248],[230,225,220],[190,185,180],[210,205,200]]},
+  {id:4,type:'granit',name:'Tan Brown',origin:'India',price:'Rp 380.000',unit:'/m²',badge:'Terlaris',
+   desc:'Granit coklat kemerahan dengan pola acak yang elegan. Tahan terhadap goresan dan noda.',
+   specs:{Ketebalan:'1.8 cm',Ukuran:'60×60, 60×90',Finishing:'Polished / Flamed',Ketersediaan:'Ready Stock'},
+   palette:[[120,70,50],[160,100,70],[80,45,35],[200,140,100]]},
+  {id:5,type:'onyx',name:'Green Onyx',origin:'Pakistan',price:'Rp 1.500.000',unit:'/m²',badge:'Eksklusif',
+   desc:'Batu onyx hijau semi-transparan dengan urat putih alami. Sangat indah bila diaplikasikan backlit.',
+   specs:{Ketebalan:'1.5–2 cm',Ukuran:'Custom',Finishing:'Polished',Ketersediaan:'Limited'},
+   palette:[[60,120,80],[100,160,110],[40,90,55],[200,230,200]]},
+  {id:6,type:'marmer',name:'Emperador Dark',origin:'Spanyol',price:'Rp 680.000',unit:'/m²',badge:'',
+   desc:'Marmer coklat tua dengan urat krem halus dari Spanyol. Memberikan kesan hangat dan elegan.',
+   specs:{Ketebalan:'2 cm',Ukuran:'60×60, 30×60',Finishing:'Polished',Ketersediaan:'Ready Stock'},
+   palette:[[80,50,35],[120,80,55],[200,170,130],[60,35,25]]},
+  {id:7,type:'granit',name:'Alaska White',origin:'Brasil',price:'Rp 520.000',unit:'/m²',badge:'',
+   desc:'Granit putih dengan corak abu dan hitam yang natural. Cocok untuk berbagai aplikasi interior modern.',
+   specs:{Ketebalan:'2 cm',Ukuran:'60×60, 60×120',Finishing:'Polished',Ketersediaan:'Ready Stock'},
+   palette:[[240,238,234],[180,175,170],[120,115,110],[200,198,194]]},
+  {id:8,type:'onyx',name:'Honey Onyx',origin:'Turki',price:'Rp 1.800.000',unit:'/m²',badge:'Eksklusif',
+   desc:'Onyx madu dengan gradasi warna kuning-oranye yang memukau. Pilihan utama untuk backdrop mewah.',
+   specs:{Ketebalan:'1.5–2 cm',Ukuran:'Custom',Finishing:'Polished',Ketersediaan:'Indent'},
+   palette:[[220,180,80],[240,200,100],[200,150,60],[255,220,120]]},
+  {id:9,type:'marmer',name:'Nero Marquina',origin:'Spanyol',price:'Rp 750.000',unit:'/m²',badge:'',
+   desc:'Marmer hitam premium dengan urat putih kontras yang dramatis. Pilihan terbaik untuk aksen mewah.',
+   specs:{Ketebalan:'2 cm',Ukuran:'60×60, custom',Finishing:'Polished',Ketersediaan:'Ready Stock'},
+   palette:[[25,22,22],[45,42,40],[200,195,190],[15,12,12]]},
+];
+
+const testimonials=[
+  {name:'Budi Santoso',loc:'Jakarta Selatan',stars:5,text:'Gila, marmernya bagus banget! Udah liat langsung di showroom terus langsung deal. Pemasangannya juga rapi dan cepat. Lantai ruang tamu rumah saya sekarang keliatan mewah banget. Puas 100%!'},
+  {name:'Dewi Rahayu',loc:'Tangerang',stars:5,text:'Awalnya ragu karena harga marmer Italy mahal, tapi ternyata worth it banget. Tim konsulatsinya sabar ngejawab semua pertanyaan saya yang newbie soal batu alam. Hasil akhirnya keren parah!'},
+  {name:'Hendra K.',loc:'Bekasi',stars:5,text:'Udah 3x pake jasa Marbella Stone buat proyek berbeda. Konsisten bagus dari segi kualitas dan harga. Yang paling suka itu after-sales service-nya, ada masalah langsung direspons cepat.'},
+  {name:'Siti Nurhaliza',loc:'Depok',stars:5,text:'Kitchen counter saya pakai granit hitam dari sini. Sampai sekarang masih kinclong dan nggak ada goresan padahal sering masak. Rekomendasiin ke temen-temen juga udah dan mereka puas semua.'},
+  {name:'Agus Prasetyo',loc:'Jakarta Utara',stars:4,text:'Untuk harga segini kualitasnya memuaskan. Tim surveynya profesional dan tepat waktu. Ada sedikit kendala pengiriman tapi langsung ditangani dengan baik. Overall masih rekomended lah!'},
+  {name:'Lisa Andriani',loc:'BSD City',stars:5,text:'Pilih Marbella Stone karena rekomen temen arsitek. Ternyata beneran bagus! Marmer Calacatta di ruang tamu saya jadi highlight utama setiap tamu datang. Selalu ditanya beli dimana, selalu saya rekomendasiin ke sini.'},
+  {name:'Riko Firmansyah',loc:'Surabaya',stars:5,text:'Kirim ke Surabaya aman dan nggak ada yang rusak. Packaging-nya solid. Kualitas granit Brazil-nya tidak mengecewakan, sesuai dengan foto dan sample yang dikirim. Mantap!'},
+  {name:'Yanti Wijaya',loc:'Bogor',stars:5,text:'Renovasi kamar mandi jadi lebih hemat dari estimasi awal karena konsultasinya gratis dan dikasih alternatif material yang cocok budget saya. Hasilnya tetap premium dan elegan!'},
+  {name:'Dika Permana',loc:'Tangerang Selatan',stars:5,text:'Puas banget sama granit Tan Brown buat lantai garasi. Kuat, anti-slip, dan gampang dibersihkan. Harga juga masuk di budget. Nggak nyesel sama sekali pilih sini.'},
+];
+
+const faqs=[
+  {q:'Berapa minimum order untuk granit dan marmer?',a:'Minimum order mulai dari 1 m² untuk pembelian eceran. Untuk proyek besar, tersedia harga spesial dengan minimum order 10 m². Hubungi kami untuk penawaran terbaik.'},
+  {q:'Apakah tersedia jasa pemasangan?',a:'Ya, kami menyediakan jasa pemasangan oleh tenaga ahli berpengalaman. Harga jasa pemasangan mulai dari Rp 80.000/m² tergantung jenis material dan kerumitan pemasangan.'},
+  {q:'Berapa lama pengiriman ke luar kota?',a:'Pengiriman ke Jabodetabek 1–2 hari kerja. Luar kota Jawa 3–7 hari kerja tergantung lokasi. Pengiriman menggunakan armada khusus material batu alam.'},
+  {q:'Apakah bisa request ukuran custom?',a:'Tentu! Kami memiliki fasilitas custom cutting dengan mesin presisi. Minimal ukuran yang bisa dikerjakan adalah 20×20 cm. Untuk permintaan khusus, harap dikonfirmasi terlebih dahulu.'},
+  {q:'Bagaimana cara merawat marmer agar awet?',a:'Bersihkan secara rutin dengan kain lembab dan sabun pH netral. Hindari cairan asam seperti cuka dan jeruk. Lakukan waxing / sealing 1–2 kali per tahun untuk menjaga kilap.'},
+  {q:'Apakah ada garansi untuk produk dan jasa?',a:'Kami memberikan garansi kualitas material 1 tahun dan garansi pengerjaan/pemasangan 6 bulan. Jika ada masalah dalam periode garansi, kami siap menanganinya tanpa biaya tambahan.'},
+];
+
+/* ===================== MARBLE TEXTURE GENERATOR ===================== */
+function generateMarbleTexture(canvas,palette,type='marble'){
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width||canvas.offsetWidth||600;
+  const H=canvas.height||canvas.offsetHeight||400;
+  canvas.width=W;canvas.height=H;
+  const imgData=ctx.createImageData(W,H);
+  const data=imgData.data;
+
+  function noise(x,y,freq){
+    const xi=Math.floor(x*freq);const yi=Math.floor(y*freq);
+    const xf=x*freq-xi;const yf=y*freq-yi;
+    function fade(t){return t*t*t*(t*(t*6-15)+10);}
+    function lerp(a,b,t){return a+t*(b-a);}
+    function grad(h,gx,gy){const v=h&3;const u=v<2?gx:gy;const w=v<2?gy:gx;return((v&1)?-u:u)+((v&2)?-w:w);}
+    const aa=((xi*1619+yi*31337+4235673)&0xffff)/0xffff;
+    const ab=((xi*1619+(yi+1)*31337+4235673)&0xffff)/0xffff;
+    const ba=(((xi+1)*1619+yi*31337+4235673)&0xffff)/0xffff;
+    const bb=(((xi+1)*1619+(yi+1)*31337+4235673)&0xffff)/0xffff;
+    return lerp(lerp(aa,ba,fade(xf)),lerp(ab,bb,fade(xf)),fade(yf));
+  }
+
+  function fbm(x,y,octaves,lacunarity=2,gain=0.5){
+    let v=0,amp=1,freq=1,max=0;
+    for(let i=0;i<octaves;i++){v+=noise(x,y,freq)*amp;max+=amp;amp*=gain;freq*=lacunarity;}
+    return v/max;
+  }
+
+  for(let y=0;y<H;y++){
+    for(let x=0;x<W;x++){
+      const nx=x/W;const ny=y/H;
+      let t;
+      if(type==='granite'){
+        const n=fbm(nx*4,ny*4,6);
+        t=n;
+      } else {
+        const d=fbm(nx*2+1.3,ny*2+0.7,4)*4;
+        t=(Math.sin((nx*3+d)*Math.PI)+1)*0.5;
+        t=Math.pow(t,0.7);
+      }
+      const ci=Math.min(Math.floor(t*palette.length),palette.length-1);
+      const ci2=Math.min(ci+1,palette.length-1);
+      const f=t*palette.length-ci;
+      const r=Math.round(palette[ci][0]*(1-f)+palette[ci2][0]*f);
+      const g=Math.round(palette[ci][1]*(1-f)+palette[ci2][1]*f);
+      const b=Math.round(palette[ci][2]*(1-f)+palette[ci2][2]*f);
+      const i4=(y*W+x)*4;
+      data[i4]=r;data[i4+1]=g;data[i4+2]=b;data[i4+3]=255;
+    }
+  }
+  ctx.putImageData(imgData,0,0);
+}
+
+/* ===================== HERO MARBLE CANVAS ===================== */
+function initHeroCanvas(){
+  const canvas=document.getElementById('marble-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  generateMarbleTexture(canvas,[[248,244,235],[220,200,160],[200,180,130],[240,232,220],[215,195,155]],'marble');
+  // Add subtle shimmer overlay
+  const grd=ctx.createRadialGradient(canvas.width/2,canvas.height/2,50,canvas.width/2,canvas.height/2,canvas.width*0.8);
+  grd.addColorStop(0,'rgba(201,168,76,0.08)');
+  grd.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+/* ===================== LOADER ===================== */
+function initLoader(){
+  const lCanvas=document.getElementById('loader-canvas');
+  lCanvas.width=window.innerWidth;lCanvas.height=window.innerHeight;
+  generateMarbleTexture(lCanvas,[[30,25,20],[50,40,30],[80,65,45],[200,170,120],[240,220,180]],'marble');
+
+  const bar=document.getElementById('loader-bar');
+  const pct=document.getElementById('loader-pct');
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=Math.random()*3+1;
+    if(p>=100){p=100;clearInterval(iv);setTimeout(()=>{document.getElementById('loader').classList.add('hide')},400);}
+    bar.style.width=p+'%';
+    pct.textContent=Math.floor(p)+'%';
+  },50);
+}
+
+/* ===================== RENDER CATALOG ===================== */
+function renderCatalog(filter='all'){
+  const grid=document.getElementById('catalog-grid');
+  grid.innerHTML='';
+  products.filter(p=>filter==='all'||p.type===filter).forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='product-card reveal stagger-'+(i%3+1);
+    card.setAttribute('data-type',p.type);
+    card.innerHTML=`
+      <div class="product-img">
+        <canvas class="product-canvas" id="pcanvas-${p.id}" width="400" height="260"></canvas>
+        ${p.badge?`<div class="product-badge">${p.badge}</div>`:''}
+      </div>
+      <div class="product-info">
+        <div class="product-type">${p.type}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-origin">📍 ${p.origin}</div>
+        <div class="product-price">${p.price}<span> ${p.unit}</span></div>
+        <a class="product-btn" onclick="openModal(${p.id})">Detail & Pesan →</a>
+      </div>`;
+    grid.appendChild(card);
+    setTimeout(()=>{
+      const c=document.getElementById('pcanvas-'+p.id);
+      generateMarbleTexture(c,p.palette,p.type==='granit'?'granite':'marble');
+    },50);
+  });
+  initReveal();
+}
+
+/* ===================== MODAL ===================== */
+function openModal(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const overlay=document.getElementById('modal-overlay');
+  const info=document.getElementById('modal-info');
+  const specsHtml=Object.entries(p.specs).map(([k,v])=>`<div class="modal-spec-row"><span>${k}</span><span>${v}</span></div>`).join('');
+  info.innerHTML=`
+    <div class="modal-type">${p.type.toUpperCase()}</div>
+    <div class="modal-name">${p.name}</div>
+    <div style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gray);margin-bottom:1rem">Asal: ${p.origin}</div>
+    <div class="modal-price">${p.price}<span style="font-size:0.75rem;color:var(--gray);font-family:'Montserrat',sans-serif"> ${p.unit}</span></div>
+    <div class="modal-specs">${specsHtml}</div>
+    <div class="modal-desc">${p.desc}</div>
+    <a href="https://wa.me/6289502384651?text=Halo,%20saya%20tertarik%20dengan%20${encodeURIComponent(p.name)}%20-%20${encodeURIComponent(p.price)}%20${encodeURIComponent(p.unit)}.%20Boleh%20minta%20info%20lebih%20lanjut?" target="_blank" class="modal-wa">
+      💬 Tanya Harga via WhatsApp
+    </a>`;
+  overlay.classList.add('open');
+  setTimeout(()=>{
+    const mc=document.getElementById('modal-canvas');
+    mc.width=400;mc.height=350;
+    generateMarbleTexture(mc,p.palette,p.type==='granit'?'granite':'marble');
+  },50);
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open')}
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal()})
+
+/* ===================== GALLERY ===================== */
+const galleryItems=[
+  {title:'Lantai Ruang Tamu',sub:'Calacatta Gold',palette:[[248,244,235],[220,200,160],[180,155,110],[240,232,220]],h:280,t:'marble'},
+  {title:'Kitchen Counter',sub:'Black Galaxy Granit',palette:[[30,30,35],[50,45,40],[200,170,90],[15,15,20]],h:200,t:'granite'},
+  {title:'Dinding Kamar Mandi',sub:'Statuario Bianco',palette:[[252,250,248],[230,225,220],[190,185,180],[210,205,200]],h:320,t:'marble'},
+  {title:'Tangga Marmer',sub:'Emperador Dark',palette:[[80,50,35],[120,80,55],[200,170,130],[60,35,25]],h:240,t:'marble'},
+  {title:'Backdrop TV',sub:'Nero Marquina',palette:[[25,22,22],[45,42,40],[200,195,190],[15,12,12]],h:260,t:'marble'},
+  {title:'Wastafel Custom',sub:'Green Onyx',palette:[[60,120,80],[100,160,110],[40,90,55],[200,230,200]],h:200,t:'marble'},
+  {title:'Lobby Hotel',sub:'Honey Onyx',palette:[[220,180,80],[240,200,100],[200,150,60],[255,220,120]],h:300,t:'marble'},
+  {title:'Lantai Kantor',sub:'Alaska White Granit',palette:[[240,238,234],[180,175,170],[120,115,110],[200,198,194]],h:220,t:'granite'},
+];
+
+function renderGallery(){
+  const grid=document.getElementById('gallery-grid');
+  galleryItems.forEach((item,i)=>{
+    const el=document.createElement('div');
+    el.className='gallery-item reveal stagger-'+(i%3+1);
+    el.innerHTML=`<canvas class="gallery-canvas" id="gcanvas-${i}" width="400" height="${item.h}"></canvas>
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">${item.title}<span>${item.sub}</span></div>
+    </div>`;
+    grid.appendChild(el);
+    setTimeout(()=>{
+      const c=document.getElementById('gcanvas-'+i);
+      generateMarbleTexture(c,item.palette,item.t);
+    },80*i);
+  });
+}
+
+/* ===================== ABOUT CANVAS ===================== */
+function renderAboutCanvas(){
+  const c=document.getElementById('about-canvas');
+  c.width=600;c.height=500;
+  generateMarbleTexture(c,[[200,175,140],[180,155,115],[230,205,170],[210,185,145],[240,220,190]],'marble');
+}
+
+/* ===================== TESTIMONIALS ===================== */
+let testiIdx=0;
+let testiAuto;
+const visibleCards=()=>window.innerWidth<768?1:window.innerWidth<1024?2:3;
+
+function renderTestimonials(){
+  const track=document.getElementById('testi-track');
+  track.innerHTML='';
+  testimonials.forEach(t=>{
+    const card=document.createElement('div');
+    card.className='testi-card';
+    card.innerHTML=`
+      <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+      <div class="testi-text">"${t.text}"</div>
+      <div class="testi-author">
+        <div class="testi-name">${t.name}</div>
+        <div class="testi-loc">${t.loc}</div>
+      </div>`;
+    track.appendChild(card);
+  });
+  renderDots();
+  updateSlide();
+  startAuto();
+}
+
+function renderDots(){
+  const dots=document.getElementById('testi-dots');
+  dots.innerHTML='';
+  const vc=visibleCards();
+  const total=testimonials.length-vc+1;
+  for(let i=0;i<total;i++){
+    const d=document.createElement('button');
+    d.className='testi-dot'+(i===0?' active':'');
+    d.addEventListener('click',()=>{testiIdx=i;updateSlide();resetAuto()});
+    dots.appendChild(d);
+  }
+}
+
+function updateSlide(){
+  const track=document.getElementById('testi-track');
+  const vc=visibleCards();
+  const maxIdx=testimonials.length-vc;
+  testiIdx=Math.max(0,Math.min(testiIdx,maxIdx));
+  const cardW=track.children[0]?.offsetWidth||280;
+  track.style.transform=`translateX(-${testiIdx*(cardW+24)}px)`;
+  document.querySelectorAll('.testi-dot').forEach((d,i)=>d.classList.toggle('active',i===testiIdx));
+}
+
+function startAuto(){
+  testiAuto=setInterval(()=>{
+    const vc=visibleCards();
+    testiIdx=(testiIdx+1)%(testimonials.length-vc+1);
+    updateSlide();
+  },4000);
+}
+function resetAuto(){clearInterval(testiAuto);startAuto()}
+
+document.getElementById('testi-prev').addEventListener('click',()=>{testiIdx=Math.max(0,testiIdx-1);updateSlide();resetAuto()});
+document.getElementById('testi-next').addEventListener('click',()=>{const vc=visibleCards();testiIdx=Math.min(testimonials.length-vc,testiIdx+1);updateSlide();resetAuto()});
+
+/* ===================== FAQ ===================== */
+function renderFaq(){
+  const grid=document.getElementById('faq-grid');
+  faqs.forEach((f,i)=>{
+    const item=document.createElement('div');
+    item.className='faq-item reveal stagger-'+(i%2+1);
+    item.innerHTML=`<button class="faq-q"><span>${f.q}</span><div class="faq-icon">+</div></button>
+    <div class="faq-a"><p>${f.a}</p></div>`;
+    item.querySelector('.faq-q').addEventListener('click',()=>{
+      const isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));
+      if(!isOpen)item.classList.add('open');
+    });
+    grid.appendChild(item);
+  });
+}
+
+/* ===================== COUNTER ANIMATION ===================== */
+function animateCounter(el,target){
+  let curr=0;const inc=target/60;
+  const iv=setInterval(()=>{curr+=inc;if(curr>=target){curr=target;clearInterval(iv);}el.textContent=Math.floor(curr)+(el.dataset.count>=100?'+':'');},25);
+}
+function initCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const obs=new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting){animateCounter(el,+el.dataset.count);obs.disconnect();}
+    },{threshold:0.5});
+    obs.observe(el);
+  });
+}
+
+/* ===================== REVEAL ON SCROLL ===================== */
+function initReveal(){
+  const els=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>obs.observe(el));
+}
+
+/* ===================== NAV SCROLL ===================== */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* ===================== FILTER ===================== */
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCatalog(btn.dataset.filter);
+  });
+});
+
+/* ===================== HAMBURGER ===================== */
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('open');
+});
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+document.getElementById('mobileMenu').addEventListener('click',function(e){if(e.target===this)closeMobile();});
+
+/* ===================== FORM SUBMIT ===================== */
+function submitForm(e){
+  e.preventDefault();
+  const nama=document.querySelector('#contact input[type=text]').value||'';
+  const wa=document.querySelector('#contact input[type=tel]').value||'';
+  const jenis=document.querySelector('#contact select').value||'';
+  const pesan=document.querySelector('#contact textarea').value||'';
+  const msg=`Halo, saya ${nama}%0ANomor WA: ${wa}%0AKebutuhan: ${jenis}%0APesan: ${pesan}`;
+  window.open(`https://wa.me/6289502384651?text=${msg}`,'_blank');
+}
+
+/* ===================== PARALLAX HERO ===================== */
+window.addEventListener('scroll',()=>{
+  const hero=document.getElementById('hero');
+  const sc=window.scrollY;
+  if(sc<window.innerHeight){
+    document.getElementById('marble-canvas').style.transform=`translateY(${sc*0.25}px)`;
+    hero.querySelector('.hero-content').style.transform=`translateY(${sc*0.1}px)`;
+  }
+},{passive:true});
+
+/* ===================== RESIZE ===================== */
+window.addEventListener('resize',()=>{
+  renderDots();updateSlide();
+});
+
+/* ===================== INIT ===================== */
+initLoader();
+initHeroCanvas();
+renderAboutCanvas();
+renderCatalog();
+renderGallery();
+renderTestimonials();
+renderFaq();
+initCounters();
+setTimeout(initReveal,200);
+</script>
+</body>
+</html>
